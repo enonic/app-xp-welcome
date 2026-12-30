@@ -13,8 +13,8 @@ export interface Props {
 }
 
 function getAppUrl({adminToolsUrls, applicationKey}: Application): string | undefined {
-    // Content Studio+ is managed from the admin console; its welcome-page card is informational only.
-    if (applicationKey === 'com.enonic.app.contentstudio' || applicationKey === 'com.enonic.app.contentstudio.plus') {
+    // Opening the archive directly would skip the required project context.
+    if (applicationKey === 'com.enonic.app.contentstudio.plus') {
         return undefined;
     }
     if (adminToolsUrls.length === 1) {
