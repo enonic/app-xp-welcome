@@ -12,7 +12,11 @@ export interface Props {
     application: Application;
 }
 
-function getAppUrl({adminToolsUrls}: Application): string | undefined {
+function getAppUrl({adminToolsUrls, applicationKey}: Application): string | undefined {
+    // Content Studio+ is managed from the admin console; its welcome-page card is informational only.
+    if (applicationKey === 'com.enonic.app.contentstudio' || applicationKey === 'com.enonic.app.contentstudio.plus') {
+        return undefined;
+    }
     if (adminToolsUrls.length === 1) {
         return adminToolsUrls[0];
     }
