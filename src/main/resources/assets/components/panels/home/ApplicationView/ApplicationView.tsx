@@ -12,7 +12,11 @@ export interface Props {
     application: Application;
 }
 
-function getAppUrl({adminToolsUrls}: Application): string | undefined {
+function getAppUrl({adminToolsUrls, applicationKey}: Application): string | undefined {
+    // Opening the archive directly would skip the required project context.
+    if (applicationKey === 'com.enonic.app.contentstudio.plus') {
+        return undefined;
+    }
     if (adminToolsUrls.length === 1) {
         return adminToolsUrls[0];
     }
